@@ -838,3 +838,132 @@
         </div>
 
         <div cl
+          
+      <section class="page" id="ai-video">
+        <div class="page-heading"><div><h1>AI Video Studio</h1><p>Prepare your text-to-video project.</p></div></div>
+        <div class="workspace-card">
+          <div class="provider-status">● No AI video provider connected</div>
+          <label for="videoPrompt">Describe your video idea</label>
+          <textarea id="videoPrompt" placeholder="A cinematic aerial view of the mountains of KPK..."></textarea>
+          <button class="primary-btn" id="saveVideoPrompt">Save Video Brief</button>
+          <p class="notice">Real AI video generation requires a connected provider. This workspace does not generate fake videos.</p>
+        </div>
+      </section>
+
+      <section class="page" id="game">
+        <div class="page-heading"><div><h1>3D Game Studio</h1><p>Your game development workspace.</p></div></div>
+        <div class="workspace-card">
+          <div class="game-viewport">
+            <div class="viewport-cross">＋</div>
+            <span>3D SCENE WORKSPACE</span>
+            <small>Scene editor planned for Phase 3</small>
+          </div>
+          <label for="gameName">Game project name</label>
+          <input id="gameName" placeholder="My KPK Open World Game">
+          <button class="primary-btn" id="saveGame">Create Game Project</button>
+          <div class="notice">This Phase 1 workspace stores your project details. It is not yet a full 3D engine.</div>
+        </div>
+      </section>
+
+      <section class="page" id="image">
+        <div class="page-heading"><div><h1>AI Image Studio</h1><p>Prepare and save image-generation prompts.</p></div></div>
+        <div class="workspace-card">
+          <div class="provider-status">● No image provider connected</div>
+          <label for="imagePrompt">Image description</label>
+          <textarea id="imagePrompt" placeholder="Describe your desired image..."></textarea>
+          <button class="primary-btn" id="saveImagePrompt">Save Image Brief</button>
+          <div class="notice">Actual AI image generation requires an external provider or local model.</div>
+        </div>
+      </section>
+
+      <section class="page" id="player">
+        <div class="page-heading"><div><h1>Media Player</h1><p>Play supported local media files.</p></div></div>
+        <div class="workspace-card">
+          <label class="upload-area" for="mediaFile">
+            <span class="big-icon">♫</span>
+            <strong>Choose audio or video</strong>
+            <small>Select a media file stored on your phone.</small>
+          </label>
+          <input type="file" id="mediaFile" accept="audio/*,video/*" hidden>
+          <video id="mediaVideo" controls playsinline></video>
+          <audio id="mediaAudio" controls></audio>
+          <div class="notice" id="mediaStatus">Supported formats depend on your browser.</div>
+        </div>
+      </section>
+
+      <section class="page" id="coding">
+        <div class="page-heading"><div><h1>AI Coding Assistant</h1><p>Prepare coding tasks and project notes.</p></div></div>
+        <div class="workspace-card">
+          <div class="provider-status">● No AI provider connected</div>
+          <textarea id="codingPrompt" placeholder="Explain the coding task you want help with..."></textarea>
+          <button class="primary-btn" id="saveCodingPrompt">Save Coding Task</button>
+          <div class="notice">AI code generation will be activated after secure provider integration.</div>
+        </div>
+      </section>
+
+      <section class="page" id="website">
+        <div class="page-heading"><div><h1>Website Builder</h1><p>Plan your website projects.</p></div></div>
+        <div class="workspace-card">
+          <label for="websiteName">Website project name</label>
+          <input id="websiteName" placeholder="My Professional Website">
+          <button class="primary-btn" id="saveWebsite">Create Website Project</button>
+          <div class="notice">HTML, CSS, JavaScript editor and sandboxed live preview are planned for a later phase.</div>
+        </div>
+      </section>
+
+      <section class="page" id="assets">
+        <div class="page-heading"><div><h1>Asset Library</h1><p>Your local creative files.</p></div></div>
+        <div class="workspace-card">
+          <p>Phase 1 uses files selected directly from your device. A persistent asset library will be added in a future phase.</p>
+        </div>
+      </section>
+
+      <section class="page" id="settings">
+        <div class="page-heading"><div><h1>Settings</h1><p>Configure your local workspace.</p></div></div>
+        <div class="workspace-card">
+          <h3>Appearance</h3>
+          <p>Switch between dark and light themes using the button in the top bar.</p>
+          <hr>
+          <h3>Storage</h3>
+          <p id="storageInfo">Checking local storage...</p>
+          <button class="danger-btn" id="clearProjects">Delete all local projects</button>
+        </div>
+      </section>
+
+    </section>
+  </main>
+</div>
+
+<div class="modal" id="projectModal">
+  <div class="modal-box">
+    <button class="modal-close" id="closeModal">×</button>
+    <h2>Create New Project</h2>
+    <label for="projectName">Project name</label>
+    <input id="projectName" placeholder="Enter project name">
+    <label for="projectType">Project type</label>
+    <select id="projectType">
+      <option>Video</option><option>Game</option>
+      <option>Image</option><option>Website</option>
+      <option>Coding</option><option>Other</option>
+    </select>
+    <button class="primary-btn full-btn" id="createProject">Create Project</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="reflex-modal" id="reflexModal">
+  <div class="reflex-box">
+    <button class="modal-close" id="closeReflex">×</button>
+    <h2>Quick Reflex Challenge</h2>
+    <p id="reflexMessage">Press start and wait for the green screen.</p>
+    <div id="reflexArea">READY?</div>
+    <button class="primary-btn" id="startReflex">Start Game</button>
+    <p id="reflexScore">Best reaction: --</p>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+  </html>
+  
